@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddle Realm - The Ultimate Statement Game</title>
+    <meta name="description" content="Play the ultimate riddle statement game with friends or solo!">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- START SCREEN -->
+        <div id="start-screen" class="screen active">
+            <h1 class="title">Riddle Realm</h1>
+            <p class="subtitle">Test your wits with fun facts and challenges!</p>
+            
+            <div class="card">
+                <div class="mode-selection">
+                    <button id="btn-single-player" class="btn primary active">Single Player</button>
+                    <button id="btn-multi-player" class="btn primary">Multiplayer (Pass & Play)</button>
+                </div>
+
+                <div class="players-input-container">
+                    <div class="player-input">
+                        <label for="player1-name">Player 1 Name</label>
+                        <input type="text" id="player1-name" placeholder="Enter your name" value="Player 1">
+                    </div>
+                    <div class="player-input hidden" id="player2-input">
+                        <label for="player2-name">Player 2 Name</label>
+                        <input type="text" id="player2-name" placeholder="Enter name" value="Player 2">
+                    </div>
+                </div>
+
+                <button id="btn-to-settings" class="btn accent large">Next: Settings</button>
+            </div>
+        </div>
+
+        <!-- SETTINGS SCREEN -->
+        <div id="settings-screen" class="screen hidden">
+            <h2 class="title">Game Settings</h2>
+            
+            <div class="card settings-form">
+                <div class="setting-item">
+                    <label for="setting-num-riddles">Number of Riddles (per game)</label>
+                    <input type="number" id="setting-num-riddles" value="5" min="1" max="100">
+                </div>
+                
+                <div class="setting-item">
+                    <label for="setting-timer">Timer per Riddle (seconds)</label>
+                    <input type="number" id="setting-timer" value="30" min="5" max="120">
+                </div>
+
+                <div class="setting-item">
+                    <label for="setting-hints">Hints allowed (per game)</label>
+                    <input type="number" id="setting-hints" value="3" min="0" max="10">
+                </div>
+
+                <div class="setting-item toggle-item">
+                    <label for="setting-options">Show Options (Multiple Choice)</label>
+                    <label class="switch">
+                        <input type="checkbox" id="setting-options" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="nav-buttons">
+                    <button id="btn-back-start" class="btn secondary">Back</button>
+                    <button id="btn-start-game" class="btn accent large">Start Game!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="player-turn" id="turn-indicator">Player 1's Turn</div>
+                <div class="timer" id="timer-display">30s</div>
+                <div class="score-display" id="score-indicator">Score: 0</div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="game-progress"></div>
+            </div>
+
+            <div class="card riddle-card">
+                <h2 id="riddle-question" class="riddle-text">Loading riddle...</h2>
+                
+                <div id="hint-container" class="hint-container hidden">
+                    <p><strong>Hint:</strong> <span id="hint-text"></span></p>
+                </div>
+
+                <!-- Multiple Choice Options -->
+                <div id="options-container" class="options-grid">
+                    <!-- Options injected here via JS -->
+                </div>
+
+                <!-- Text Input Option -->
+                <div id="text-input-container" class="text-input-container hidden">
+                    <input type="text" id="answer-input" placeholder="Type your answer here...">
+                    <button id="btn-submit-answer" class="btn primary">Submit</button>
+                </div>
+            </div>
+
+            <div class="game-actions">
+                <button id="btn-use-hint" class="btn secondary">Use Hint (<span id="hints-left">3</span> left)</button>
+            </div>
+
+            <!-- Modal for Fun Fact / Result of a riddle -->
+            <div id="fact-modal" class="modal hidden">
+                <div class="modal-content card">
+                    <h2 id="modal-result-title">Correct!</h2>
+                    <p class="answer-reveal">The answer was: <span id="modal-correct-answer"></span></p>
+                    <div class="fun-fact-box">
+                        <h3>Fun Fact</h3>
+                        <p id="modal-fun-fact">Did you know?</p>
+                    </div>
+                    <button id="btn-next-riddle" class="btn accent">Next Riddle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="screen hidden">
+            <h1 class="title">Game Over!</h1>
+            
+            <div class="card result-card">
+                <h2 id="winner-announcement" class="highlight-text">Player 1 Wins!</h2>
+                
+                <div class="final-scores" id="final-scores-container">
+                    <!-- Scores injected via JS -->
+                </div>
+
+                <div class="nav-buttons">
+                    <button id="btn-play-again" class="btn accent large">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
